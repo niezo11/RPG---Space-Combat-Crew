@@ -35,7 +35,7 @@ public class Ship {
         hullIntegrity = Math.max(0, hullIntegrity - amount);
     }
 
-    public int repair(int amount) {
+    public int applyRepair(int amount) {
         if (amount <= 0 || hullIntegrity >= maxHull) {
             return 0;
         }
@@ -43,6 +43,10 @@ public class Ship {
         int repairApplied = Math.min(amount, maxHull - hullIntegrity);
         hullIntegrity += repairApplied;
         return repairApplied;
+    }
+
+    public int repair(Repairable crew, int amount) {
+        return applyRepair(crew.repairShip(amount));
     }
 
     public String getStatus() {

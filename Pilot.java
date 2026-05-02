@@ -1,33 +1,71 @@
+// ============================================
+// Pilot.java - Concrete subclass
+// ============================================
+
 /**
- * A ship pilot capable of activating short-term system boosts.
- * Pilots implement Boostable to improve ship performance in combat.
- *
- * @author Space Combat Simulator
- * @version 1.0
+ * Represents a ship pilot capable of evasive maneuvers and speed boosts.
+ * Pilots control navigation and can activate afterburners for tactical advantage.
  */
 public class Pilot extends CrewMember implements Boostable {
-    private boolean boostAvailable = true;
-    private static final int BASE_BOOST_DURATION = 8;
-
-    public Pilot(String name, int experienceLevel) {
-        super(name, experienceLevel);
+    
+    private int shipSpeed;
+    private boolean boostOnCooldown;
+    
+    /**
+     * Constructs a new Pilot.
+     * 
+     * @param name the pilot's name
+     * @param hp initial health points
+     * @param shipSpeed the pilot's ship handling speed rating
+     */
+    public Pilot(String name, int hp, int shipSpeed) {
+        super(name, hp, "Pilot");
+        this.shipSpeed = shipSpeed;
+        this.boostOnCooldown = false;
     }
-
+    
+    @Override
+    public void useAbility() {
+        System.out.println(getName() + " executes evasive barrel roll at speed " + shipSpeed + "!");
+    }
+    
+    @Override
+    public String describeRole() {
+        return getName() + " is the Pilot — controls navigation, executes evasive maneuvers, " +
+               "and manages ship velocity. Current handling speed: " + shipSpeed;
+    }
+    
     @Override
     public int activateBoost() {
-        if (!isBoostAvailable()) {
-            return 0;
+        if (!boostOnCooldown) {
+            boostOnCooldown = true;
+            System.out.println(getName() + " ignites afterburners! Speed doubled for 10 seconds!");
+            return 10;
         }
-        boostAvailable = false;
-        return BASE_BOOST_DURATION + getExperienceLevel();
+        System.out.println(getName() + ": Afterburners still cooling down!");
+        return 0;
     }
-
+    
     @Override
     public boolean isBoostAvailable() {
-        return boostAvailable;
+        return !boostOnCooldown;
     }
-
-    public void resetBoost() {
-        boostAvailable = true;
+    
+    // Getters and Setters
+    
+    public int getShipSpeed() {
+        return shipSpeed;
+    }
+    
+    public void setShipSpeed(int shipSpeed) {
+        this.shipSpeed = shipSpeed;
+    }
+    
+    public boolean isBoostOnCooldown() {
+        return boostOnCooldown;
+    }
+    
+    public void setBoostOnCooldown(boolean boostOnCooldown) {
+        this.boostOnCooldown = boostOnCooldown;
     }
 }
